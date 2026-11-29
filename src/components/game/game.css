@@ -1,0 +1,403 @@
+/* ===== Pantalla de juego ===== */
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.game__stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.game__board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.game__play {
+  display: grid;
+  gap: 1rem;
+}
+
+.game__player {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ===== Tarjetas de estadísticas ===== */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-card__label {
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.stat-card__value {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1;
+}
+
+.stat-card__unit {
+  margin-left: 0.3rem;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.stat-card__hint {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* ===== Reloj: un bloquecito por segundo que se va apagando ===== */
+.timer__bar {
+  display: flex;
+  gap: 3px;
+  margin-top: 0.4rem;
+}
+
+.timer__segment {
+  flex: 1;
+  height: 0.75rem;
+  background: rgb(91 74 166 / 18%);
+}
+
+.timer__segment.is-full {
+  background: var(--violet-dark);
+}
+
+.timer--urgent {
+  background: var(--error-bg);
+}
+
+.timer--urgent .stat-card__value {
+  color: var(--error);
+  animation: pulse 1s steps(2) infinite;
+}
+
+.timer--urgent .timer__segment.is-full {
+  background: var(--error);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ===== Letra con la que hay que empezar ===== */
+.next-letter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.letter-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
+  background: var(--violet-dark);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 1.9rem;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ===== Input de palabra ===== */
+.word-input {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.word-input__field,
+.player-form__input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.25rem;
+  border: 3px solid var(--violet);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.word-input__field::placeholder,
+.player-form__input::placeholder {
+  color: #9b93c9;
+  font-weight: 400;
+}
+
+.word-input__field:focus-visible,
+.player-form__input:focus-visible {
+  outline: 3px solid var(--pink-strong);
+  outline-offset: 2px;
+}
+
+.word-input__field[readonly] {
+  background: var(--cream-dark);
+}
+
+/* ===== Mensaje de validación ===== */
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  font-weight: 600;
+}
+
+.feedback:empty {
+  padding: 0;
+}
+
+.feedback--error {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.feedback--success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.feedback__icon {
+  font-weight: 700;
+}
+
+/* ===== Cadena de palabras ===== */
+.word-chain {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.word-chain__title {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.word-chain__empty {
+  color: var(--ink-soft);
+}
+
+.word-chain__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0;
+  max-height: 22rem;
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.word-chain__item {
+  display: flex;
+  align-items: center;
+}
+
+/* Flechita entre palabra y palabra */
+.word-chain__item:not(:last-child)::after {
+  content: '';
+  margin: 0 0.4rem;
+  border-top: 0.4rem solid transparent;
+  border-bottom: 0.4rem solid transparent;
+  border-left: 0.55rem solid var(--violet);
+}
+
+.word-chain__word {
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--violet-dark);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.word-chain__word mark {
+  background: none;
+  color: var(--pink);
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+
+.word-chain__points {
+  margin-left: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* ===== Formulario de jugador ===== */
+.player-form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+  margin: 1rem auto 0;
+}
+
+.player-form__title {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.player-form__form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.player-form__label {
+  font-weight: 600;
+}
+
+.player-form__row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.player-form__hint {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.player-form__rules {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 1rem 1.25rem 1rem 2.5rem;
+  border-radius: 1.25rem;
+  background: rgb(115 97 186 / 10%);
+}
+
+/* ===== Fin de partida ===== */
+.game-over {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 48rem;
+  margin: 1rem auto 0;
+  text-align: center;
+}
+
+.game-over__title {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--violet-dark);
+}
+
+.game-over__subtitle {
+  font-size: 1.1rem;
+}
+
+.game-over__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+}
+
+.game-over__stat {
+  padding: 1rem;
+  border-radius: 1.5rem;
+  background: var(--violet-dark);
+  color: var(--cream);
+}
+
+.game-over__stat dt {
+  font-weight: 600;
+}
+
+.game-over__stat dd {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 7vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.game-over__ranking {
+  font-weight: 700;
+  color: var(--pink-strong);
+}
+
+.game-over .word-chain {
+  text-align: left;
+}
+
+.game-over .word-chain__list {
+  max-height: 12rem;
+}
+
+.game-over__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 56rem) {
+  .game__board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .word-chain__list {
+    max-height: 14rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .game__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timer {
+    grid-column: 1 / -1;
+  }
+
+  .word-input,
+  .player-form__row {
+    flex-direction: column;
+  }
+
+  .game-over__actions .btn {
+    flex: 1 1 100%;
+  }
+}
