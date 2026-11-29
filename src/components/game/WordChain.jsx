@@ -1,8 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import { wordScore } from '../../utils/words.js'
 
-// Muestra la cadena en orden y resalta la última letra de cada palabra (el "eslabón").
-// La lista tiene scroll propio y baja sola hasta la última palabra.
 export default function WordChain({ words, title = 'Tu cadena', emptyText }) {
   const listRef = useRef(null)
   const titleId = useId()

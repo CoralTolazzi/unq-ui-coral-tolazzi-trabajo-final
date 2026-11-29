@@ -4,7 +4,6 @@ import Sparkle from '../pixel/Sparkle.jsx'
 import { BIG_CLOUD, SMALL_CLOUD } from '../pixel/patterns.js'
 import './layout.css'
 
-// Fondo violeta con nubes y estrellas: lo comparten todas las pantallas
 export default function SkyLayout() {
   return (
     <div className="sky">

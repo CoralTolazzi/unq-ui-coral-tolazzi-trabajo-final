@@ -27,16 +27,14 @@ const MESSAGES = {
 
 const initialState = {
   gameId: 0,
-  status: 'waiting', // 'waiting' (sin palabras todavía) | 'playing' | 'finished'
+  status: 'waiting',
   words: [],
   deadline: null,
   isValidating: false,
-  feedback: null, // { type: 'success' | 'error', text }
-  result: null, // { id, position } en el ranking, al terminar
+  feedback: null,
+  result: null,
 }
 
-// Todas las transiciones de la partida en un solo lugar.
-// Las respuestas de la API que llegan tarde (partida terminada o reiniciada) se ignoran.
 function gameReducer(state, action) {
   const isStale = action.gameId !== undefined && action.gameId !== state.gameId
   if (isStale) return state
@@ -74,7 +72,6 @@ function gameReducer(state, action) {
   }
 }
 
-// Validaciones que no necesitan la API: se hacen primero para no gastar pedidos de más
 function findLocalError(word, usedWords, requiredLetter) {
   if (!isSingleWord(word)) return MESSAGES.notAWord
   if (requiredLetter && !startsWith(word, requiredLetter)) return MESSAGES.notChained(requiredLetter)
@@ -84,7 +81,7 @@ function findLocalError(word, usedWords, requiredLetter) {
 
 export function useGame(playerName) {
   const [state, dispatch] = useReducer(gameReducer, initialState)
-  const isValidatingRef = useRef(false) // evita mandar dos palabras a la vez (doble Enter / doble click)
+  const isValidatingRef = useRef(false)
   const { gameId, status, words } = state
 
   const lastWord = words.at(-1)
@@ -96,11 +93,8 @@ export function useGame(playerName) {
     dispatch({ type: 'time_up', result })
   }, [playerName, words])
 
-  // Si la palabra se mandó antes de que llegue a 0, la partida espera la respuesta
-  // de la API: el jugador no pierde porque la validación tarde.
   const timeLeftMs = useCountdown(state.deadline, TURN_MS, finishGame, state.isValidating)
 
-  // Devuelve true si la palabra entró en la cadena, así el input sabe si limpiarse
   const submitWord = useCallback(
     async (rawWord) => {
       if (isValidatingRef.current || status === 'finished') return false

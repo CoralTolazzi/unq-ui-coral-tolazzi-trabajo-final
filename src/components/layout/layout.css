@@ -1,4 +1,3 @@
-/* ===== Cielo de fondo con nubes y estrellas ===== */
 .sky {
   position: relative;
   min-height: 100vh;
@@ -79,7 +78,6 @@
   }
 }
 
-/* ===== Páginas internas: encabezado + contenido ===== */
 .page {
   display: flex;
   flex-direction: column;

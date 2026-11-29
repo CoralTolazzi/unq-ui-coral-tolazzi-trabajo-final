@@ -6,7 +6,6 @@ const SECTIONS = [
   { to: '/como-jugar', label: 'Cómo jugar' },
 ]
 
-// Encabezado con navegación para todas las pantallas menos el menú principal
 export default function PageLayout() {
   return (
     <div className="page">

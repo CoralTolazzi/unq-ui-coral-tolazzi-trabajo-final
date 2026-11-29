@@ -1,6 +1,3 @@
-// Dibuja un "pixel art" a partir de un patrón de texto: cada caracter es un pixel
-// y la paleta dice de qué color pintarlo ('.' o cualquier caracter sin color = transparente).
-// Los pixeles seguidos del mismo color se juntan en un solo <rect> para no llenar el DOM.
 function toRects(pattern, palette) {
   const rects = []
 

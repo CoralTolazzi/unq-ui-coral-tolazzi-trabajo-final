@@ -1,5 +1,3 @@
-// El mensaje queda fijo (no es un toast que desaparece) hasta que el jugador vuelve a escribir.
-// aria-live hace que los lectores de pantalla lo anuncien cuando cambia.
 export default function Feedback({ feedback }) {
   const typeClass = feedback ? `feedback--${feedback.type}` : ''
 

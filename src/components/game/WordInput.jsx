@@ -19,7 +19,6 @@ export default function WordInput({ onSubmit, onType, isValidating }) {
       setText('')
       inputRef.current?.focus()
     } else {
-      // No borramos lo que escribió: lo seleccionamos para que pueda corregirlo o pisarlo
       inputRef.current?.select()
     }
   }

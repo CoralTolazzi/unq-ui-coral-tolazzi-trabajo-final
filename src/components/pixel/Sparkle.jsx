@@ -1,4 +1,3 @@
-// Estrellita de 4 puntas con brillo, como las del diseño
 export default function Sparkle({ size = 32, className = '' }) {
   return (
     <svg

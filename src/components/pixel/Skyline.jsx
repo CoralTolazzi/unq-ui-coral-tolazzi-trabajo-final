@@ -1,6 +1,3 @@
-// Ciudad pixelada para el pie del menú (como la portada del diseño).
-// Se calcula una sola vez, fuera del componente, con un generador pseudoaleatorio
-// con semilla fija: así siempre se dibuja la misma ciudad y el render queda puro.
 const WIDTH = 640
 const HEIGHT = 64
 
