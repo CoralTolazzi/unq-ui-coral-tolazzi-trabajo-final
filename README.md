@@ -57,7 +57,7 @@ Otros comandos:
 
 ## Decisiones de diseño
 
-- **Tildes**: para encadenar y para detectar palabras repetidas se ignoran las tildes (`casa → árbol` vale y `camion`/`camión` cuentan como la misma). La **ñ** sí es una letra distinta (`año` ≠ `ano`).
+- **Tildes**: para encadenar y para detectar palabras repetidas se ignoran las tildes (`casa → árbol` vale y `camion`/`camión` cuentan como la misma).
 - **Primero validaciones locales, después la API**: formato (una sola palabra, solo letras), regla de encadenamiento y repetidas se chequean antes de llamar a la API, así no se hacen pedidos innecesarios.
 - **Estado de carga**: mientras se valida, el botón dice "Validando…" y queda deshabilitado; no se pueden mandar dos palabras a la vez (evita condiciones de carrera con doble Enter o doble click).
 - **Palabras mandadas a tiempo**: si el jugador manda una palabra antes de que el reloj llegue a 0, la partida espera la respuesta de la API. Si es válida, el reloj vuelve a 15; si no, termina la partida. Así no se pierde por la demora de la API.
