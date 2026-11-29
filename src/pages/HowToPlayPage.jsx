@@ -1,6 +1,4 @@
 import { Link } from 'react-router'
-import PixelArt from '../components/pixel/PixelArt.jsx'
-import { CURSOR } from '../components/pixel/patterns.js'
 import { SECONDS_PER_TURN } from '../constants/game.js'
 import { calculateScore, wordScore } from '../utils/words.js'
 import './pages.css'
@@ -27,8 +25,7 @@ export default function HowToPlayPage() {
       <ul className="rules">
         {RULES.map((rule) => (
           <li key={rule} className="rules__item">
-            <PixelArt art={CURSOR} pixelSize={2} className="rules__icon" />
-            <span>{rule}</span>
+            {rule}
           </li>
         ))}
       </ul>

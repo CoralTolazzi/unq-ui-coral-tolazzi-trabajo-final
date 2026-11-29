@@ -94,7 +94,7 @@
   gap: 1rem;
   width: min(72rem, 100%);
   margin: 0 auto;
-  padding: 1.25rem clamp(1rem, 4vw, 2rem);
+  padding: 0.85rem clamp(1rem, 4vw, 2rem);
 }
 
 .page__logo {
@@ -124,7 +124,7 @@
   flex: 1;
   width: min(72rem, 100%);
   margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2rem) 2.5rem;
+  padding: 0 clamp(1rem, 4vw, 2rem) 1.5rem;
 }
 
 @media (max-width: 40rem) {

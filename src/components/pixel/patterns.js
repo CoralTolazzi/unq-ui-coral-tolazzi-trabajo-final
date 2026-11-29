@@ -34,27 +34,3 @@ export const SMALL_CLOUD = {
     '.DDDDDDDDDDDDDD.',
   ],
 }
-
-// Flechita de mouse, como las del slide "Goal" del diseño
-export const CURSOR = {
-  palette: { K: '#2e2a6e', W: '#fff6f0' },
-  pattern: [
-    'K..........',
-    'KK.........',
-    'KWK........',
-    'KWWK.......',
-    'KWWWK......',
-    'KWWWWK.....',
-    'KWWWWWK....',
-    'KWWWWWWK...',
-    'KWWWWWWWK..',
-    'KWWWWWWWWK.',
-    'KWWWWWKKKKK',
-    'KWWKWWK....',
-    'KWK.KWWK...',
-    'KK..KWWK...',
-    'K....KWWK..',
-    '.....KWWK..',
-    '......KK...',
-  ],
-}
