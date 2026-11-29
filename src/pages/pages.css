@@ -176,7 +176,6 @@
 }
 
 .ranking__position {
-  font-family: var(--font-pixel);
   font-weight: 700;
   font-size: 1.15rem;
 }
@@ -187,7 +186,6 @@
 }
 
 .ranking__score {
-  font-family: var(--font-pixel);
   font-weight: 700;
   font-size: 1.15rem;
 }

@@ -49,8 +49,8 @@
 }
 
 .stat-card__value {
-  font-family: var(--font-pixel);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   font-size: clamp(2rem, 5vw, 2.75rem);
   line-height: 1;
 }
@@ -346,7 +346,6 @@
 
 .game-over__stat dd {
   margin: 0;
-  font-family: var(--font-pixel);
   font-weight: 700;
   font-size: clamp(2.25rem, 7vw, 3.25rem);
   line-height: 1.2;
