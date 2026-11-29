@@ -62,7 +62,7 @@ Otros comandos:
 - **Estado de carga**: mientras se valida, el botón dice "Validando…" y queda deshabilitado; no se pueden mandar dos palabras a la vez (evita condiciones de carrera con doble Enter o doble click).
 - **Palabras mandadas a tiempo**: si el jugador manda una palabra antes de que el reloj llegue a 0, la partida espera la respuesta de la API. Si es válida, el reloj vuelve a 15; si no, termina la partida. Así no se pierde por la demora de la API.
 - **Errores de la API**: si la API no responde o devuelve error, se avisa al jugador y la partida sigue; la palabra no se agrega y el reloj no se reinicia.
-- **Feedback que no se pierde**: los mensajes quedan fijos debajo del input (no son toasts) hasta que se vuelve a escribir. Si la palabra es inválida no se borra: queda seleccionada para corregirla o reemplazarla.
+- **Feedback que no se pierde**: los mensajes quedan fijos debajo del input (no son toasts) hasta que se vuelve a escribir. Si la palabra es inválida no se borra: queda escrita, con el cursor al final, para corregirla.
 - **Foco**: al empezar, el cursor ya está en el input del nombre y después en el de la palabra, y vuelve solo al input después de cada validación.
 - **Ranking**: se guarda en `localStorage`. La lectura está protegida con `try/catch`, así que si los datos están rotos el juego sigue funcionando con el ranking vacío.
 
