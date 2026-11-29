@@ -57,9 +57,10 @@ Otros comandos:
 
 ## Decisiones de diseño
 
-- **Tildes**: para encadenar y para detectar palabras repetidas se ignoran las tildes (`casa → árbol` vale y `camion`/`camión` cuentan como la misma).
+- **Tildes**: para encadenar y para detectar palabras repetidas se ignoran las tildes (`casa → árbol` vale y `camion`/`camión` cuentan como la misma). La **ñ** sí es una letra distinta (`año` ≠ `ano`).
 - **Primero validaciones locales, después la API**: formato (una sola palabra, solo letras), regla de encadenamiento y repetidas se chequean antes de llamar a la API, así no se hacen pedidos innecesarios.
 - **Estado de carga**: mientras se valida, el botón dice "Validando…" y queda deshabilitado; no se pueden mandar dos palabras a la vez (evita condiciones de carrera con doble Enter o doble click).
+- **Palabras mandadas a tiempo**: si el jugador manda una palabra antes de que el reloj llegue a 0, la partida espera la respuesta de la API. Si es válida, el reloj vuelve a 15; si no, termina la partida. Así no se pierde por la demora de la API.
 - **Errores de la API**: si la API no responde o devuelve error, se avisa al jugador y la partida sigue; la palabra no se agrega y el reloj no se reinicia.
 - **Feedback que no se pierde**: los mensajes quedan fijos debajo del input (no son toasts) hasta que se vuelve a escribir. Si la palabra es inválida no se borra: queda seleccionada para corregirla o reemplazarla.
 - **Foco**: al empezar, el cursor ya está en el input del nombre y después en el de la palabra, y vuelve solo al input después de cada validación.
@@ -72,7 +73,7 @@ src/
 ├── components/
 │   ├── game/        # Pantalla de juego: input, reloj, cadena, fin de partida, etc.
 │   ├── layout/      # Fondo con nubes y encabezado con navegación
-│   ├── pixel/       # Dibujos pixel art (nubes, ciudad, estrellas, flechita)
+│   ├── pixel/       # Dibujos pixel art (nubes, ciudad y estrellas)
 │   └── ranking/     # Tabla del ranking
 ├── constants/       # Valores del juego (segundos por turno, tamaño del ranking, URL de la API)
 ├── hooks/           # useGame (lógica de la partida) y useCountdown (reloj)

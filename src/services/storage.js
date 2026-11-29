@@ -39,9 +39,11 @@ function byBestScore(a, b) {
   return b.score - a.score || b.wordCount - a.wordCount || a.date.localeCompare(b.date)
 }
 
+// Siempre devuelve como máximo el top 10, aunque en localStorage haya más (por ejemplo, editado a mano)
 export function getRanking() {
   const saved = readJson(RANKING_KEY, [])
-  return Array.isArray(saved) ? saved.filter(isValidEntry).sort(byBestScore) : []
+  if (!Array.isArray(saved)) return []
+  return saved.filter(isValidEntry).sort(byBestScore).slice(0, RANKING_SIZE)
 }
 
 // Guarda la partida y devuelve su id y el puesto en el que quedó (null si no entró al top)
