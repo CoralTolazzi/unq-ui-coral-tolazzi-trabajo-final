@@ -96,7 +96,9 @@ export function useGame(playerName) {
     dispatch({ type: 'time_up', result })
   }, [playerName, words])
 
-  const timeLeftMs = useCountdown(state.deadline, TURN_MS, finishGame)
+  // Si la palabra se mandó antes de que llegue a 0, la partida espera la respuesta
+  // de la API: el jugador no pierde porque la validación tarde.
+  const timeLeftMs = useCountdown(state.deadline, TURN_MS, finishGame, state.isValidating)
 
   // Devuelve true si la palabra entró en la cadena, así el input sabe si limpiarse
   const submitWord = useCallback(
