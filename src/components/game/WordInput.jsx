@@ -17,10 +17,8 @@ export default function WordInput({ onSubmit, onType, isValidating }) {
     const accepted = await onSubmit(text)
     if (accepted) {
       setText('')
-      inputRef.current?.focus()
-    } else {
-      inputRef.current?.select()
     }
+    inputRef.current?.focus()
   }
 
   return (
