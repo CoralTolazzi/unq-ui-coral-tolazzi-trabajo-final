@@ -1,111 +1,190 @@
+/* ===== Paleta y tipografías (tomadas del diseño Purple & White) ===== */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --violet-light: #8a77d0;
+  --violet: #7361ba;
+  --violet-dark: #5b4aa6;
+  --indigo: #3a368d;
+  --ink: #2e2a6e;
+  --ink-soft: #5a4fa0;
+  --cream: #fff6f0;
+  --cream-dark: #fbe9df;
+  --pink: #f3bfe6;
+  --pink-strong: #c9438a;
+  --error: #b0234f;
+  --error-bg: #fde3ea;
+  --success: #24704f;
+  --success-bg: #ddf3e8;
+  --peach: #ffe3d6;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --font-pixel: 'Silkscreen', 'Courier New', monospace;
+  --font-text: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  --radius-card: 2rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 0.75rem 2rem rgb(46 42 110 / 25%);
+
+  color-scheme: light;
+  font-family: var(--font-text);
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--cream);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html {
+  background: var(--violet-dark);
 }
 
 body {
   margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--violet-light) 0%, var(--violet) 45%, var(--violet-dark) 100%);
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
+h2,
+h3,
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+button,
+input {
+  font: inherit;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* Solo visible para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Foco bien visible para quien juega con teclado */
+:focus-visible {
+  outline: 3px dashed var(--peach);
+  outline-offset: 3px;
+}
+
+.card :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* ===== Títulos pixelados ===== */
+.pixel-title {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+/* ===== Tarjeta crema (como los recuadros del diseño) ===== */
+.card {
+  background: linear-gradient(135deg, #fffaf7 0%, var(--cream) 50%, var(--cream-dark) 100%);
+  color: var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* ===== Botones ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.5rem;
+  border: 3px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--dark {
+  background: var(--violet-dark);
+  color: var(--cream);
+}
+
+.btn--dark:hover:not(:disabled) {
+  background: var(--indigo);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--violet-dark);
+  border-color: var(--violet-dark);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: rgb(91 74 166 / 10%);
+}
+
+/* ===== Píldoras (como el índice del diseño) ===== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  color: var(--violet-dark);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+.pill--small {
+  padding: 0.4rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+.pill.active {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

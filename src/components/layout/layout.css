@@ -1,0 +1,150 @@
+/* ===== Cielo de fondo con nubes y estrellas ===== */
+.sky {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.sky__decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sky > :not(.sky__decor) {
+  position: relative;
+  z-index: 1;
+}
+
+.sky__cloud {
+  position: absolute;
+  height: auto;
+  animation: float 6s ease-in-out infinite;
+}
+
+.sky__cloud--top-left {
+  top: -1rem;
+  left: -2rem;
+}
+
+.sky__cloud--top-right {
+  top: 4rem;
+  right: 6%;
+  animation-delay: -2s;
+}
+
+.sky__cloud--middle-left {
+  top: 48%;
+  left: 3%;
+  animation-delay: -4s;
+}
+
+.sky__cloud--bottom-right {
+  right: -2.5rem;
+  bottom: -0.5rem;
+  animation-delay: -1s;
+}
+
+.sky__sparkle {
+  position: absolute;
+}
+
+.sky__sparkle--one {
+  top: 22%;
+  right: 18%;
+}
+
+.sky__sparkle--two {
+  bottom: 18%;
+  left: 12%;
+  animation-delay: -1.2s;
+}
+
+.sparkle {
+  filter: drop-shadow(0 0 6px rgb(255 214 200 / 90%));
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* ===== Páginas internas: encabezado + contenido ===== */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  padding: 1.25rem clamp(1rem, 4vw, 2rem);
+}
+
+.page__logo {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  text-shadow: 3px 3px 0 rgb(46 42 110 / 45%);
+}
+
+.page__logo span {
+  color: var(--pink);
+}
+
+.page__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page__main {
+  flex: 1;
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2rem) 2.5rem;
+}
+
+@media (max-width: 40rem) {
+  .sky__cloud {
+    width: 5.5rem;
+    opacity: 0.6;
+  }
+
+  .sky__cloud--top-right,
+  .sky__cloud--middle-left,
+  .sky__sparkle {
+    display: none;
+  }
+
+  .page__header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .page__nav {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,315 @@
+/* ===== Menú principal (portada del diseño) ===== */
+.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.home__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 3rem 1rem 1.5rem;
+  text-align: center;
+}
+
+.home__heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.home__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 8vw, 5.5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 4px 4px 0 rgb(46 42 110 / 45%);
+}
+
+.home__subtitle {
+  max-width: 34rem;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-weight: 600;
+}
+
+.menu {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.menu__item:hover {
+  transform: translateX(4px);
+}
+
+.menu__number,
+.menu__label {
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: var(--violet-dark);
+  font-weight: 700;
+}
+
+.menu__number {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+
+.menu__label {
+  width: clamp(13rem, 50vw, 17rem);
+  height: 3rem;
+  border-radius: var(--radius-pill);
+  font-size: 1.15rem;
+}
+
+.menu__item:hover .menu__label {
+  background: #fff;
+}
+
+.home__footer {
+  position: relative;
+  height: clamp(9rem, 26vh, 14rem);
+}
+
+.home__skyline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home__credits {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  padding: 0.45rem 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ===== Tarjetas de contenido (ranking y cómo jugar) ===== */
+.content-card {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 52rem;
+  margin: 1rem auto 0;
+}
+
+.content-card__title {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink);
+}
+
+.content-card__intro {
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.content-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* ===== Ranking ===== */
+.ranking {
+  overflow-x: auto;
+}
+
+.ranking__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.4rem;
+  font-size: 1rem;
+}
+
+.ranking__table th {
+  padding: 0 0.75rem;
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.ranking__table td {
+  padding: 0.65rem 0.75rem;
+  background: rgb(115 97 186 / 10%);
+}
+
+.ranking__table td:first-child {
+  border-radius: 1rem 0 0 1rem;
+}
+
+.ranking__table td:last-child {
+  border-radius: 0 1rem 1rem 0;
+}
+
+.ranking__position {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.ranking__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ranking__score {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.ranking__row:first-child td {
+  background: var(--violet-dark);
+  color: var(--cream);
+}
+
+.ranking__row.is-new td {
+  box-shadow:
+    inset 0 3px 0 var(--pink-strong),
+    inset 0 -3px 0 var(--pink-strong);
+}
+
+.ranking__badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--pink-strong);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ranking__empty {
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  background: rgb(115 97 186 / 10%);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ===== Cómo jugar ===== */
+.rules {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 1.05rem;
+}
+
+.rules__icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.example {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--violet-dark);
+  color: var(--cream);
+  text-align: center;
+}
+
+.example__title {
+  font-family: var(--font-pixel);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.example__chain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.example__word {
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.example__word span {
+  color: var(--pink-strong);
+}
+
+.example__total {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 40rem) {
+  .home__heading .sparkle {
+    display: none;
+  }
+
+  .ranking__date {
+    display: none;
+  }
+
+  .ranking__table {
+    font-size: 0.95rem;
+  }
+
+  .ranking__table th {
+    padding: 0 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .ranking__table td {
+    padding: 0.55rem 0.4rem;
+  }
+
+  .content-card__actions .btn {
+    flex: 1 1 100%;
+  }
+}
