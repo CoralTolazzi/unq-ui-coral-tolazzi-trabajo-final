@@ -180,6 +180,36 @@ input {
   color: var(--cream);
 }
 
+/* ===== Barras de scroll finitas y en la paleta del diseño ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--violet) transparent;
+}
+
+html {
+  scrollbar-color: var(--cream) var(--violet-dark);
+}
+
+/* ===== Títulos, números y botones que no se seleccionan al hacer clic o doble clic ===== */
+.pixel-title,
+.home__title,
+.home__subtitle,
+.menu,
+.page__logo,
+.player-form__title,
+.game-over__title,
+.content-card__title,
+.word-chain__title,
+.example__title,
+.stat-card,
+.letter-tile,
+.game-over__stat,
+.ranking__table th,
+.btn,
+.pill {
+  user-select: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
